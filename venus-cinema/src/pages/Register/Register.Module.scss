@@ -1,0 +1,215 @@
+/* Biến màu sắc để dễ dàng thay đổi */
+$bg-color: #333;
+$text-color: #f1f1f1;
+$border-color: #555;
+$input-bg-color: #444;
+$primary-blue: #0099ff;
+$primary-green: #8cc63f;
+$primary-green-hover: #76b82a;
+$required-red: #ff4d4d;
+
+/* Container chính của trang */
+.register-container {
+   background-color: $bg-color;
+   color: $text-color;
+   font-family: Arial, sans-serif;
+   padding: 40px 20px;
+   display: flex;
+   justify-content: center;
+}
+
+/* Form đăng ký */
+.register-form {
+   width: 100%;
+   max-width: 600px;
+}
+
+h1 {
+   font-size: 24px;
+   text-transform: uppercase;
+   margin-bottom: 10px;
+}
+
+.divider {
+   border: none;
+   height: 2px;
+   background-color: $primary-blue;
+   margin-bottom: 20px;
+}
+
+.form-notice {
+   font-size: 14px;
+   margin-bottom: 30px;
+   color: #ccc;
+}
+
+/* Nhóm các thành phần của form (label, input) */
+.form-group {
+   margin-bottom: 20px;
+}
+
+/* Bố cục 2 cột */
+.form-row {
+   display: flex;
+   gap: 20px;
+   .form-group {
+      flex: 1; /* Chia đều không gian */
+   }
+}
+
+/* Định dạng chung cho label */
+label {
+   display: block;
+   margin-bottom: 8px;
+   font-weight: bold;
+   /* Dấu sao màu đỏ cho các trường bắt buộc */
+   &[htmlFor*='email'],
+   &[htmlFor*='password'],
+   &[htmlFor*='last-name'],
+   &[htmlFor*='first-name'] {
+      &::after {
+         content: ' *';
+         color: $required-red;
+      }
+   }
+}
+
+/* Định dạng chung cho các ô input và select */
+input[type='text'],
+input[type='email'],
+input[type='tel'],
+input[type='password'],
+input[type='date'],
+select {
+   width: 100%;
+   padding: 12px;
+   background-color: $input-bg-color;
+   border: 1px solid $border-color;
+   border-radius: 4px;
+   color: $text-color;
+   font-size: 16px;
+
+   &:focus {
+      outline: none;
+      border-color: $primary-blue;
+   }
+}
+
+/* Định dạng cho nhóm radio button */
+.radio-group {
+   display: flex;
+   gap: 20px;
+   align-items: center;
+   label {
+      font-weight: normal;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+   }
+   input[type='radio'] {
+      margin-right: 8px;
+   }
+}
+
+/* Định dạng cho phần upload file */
+.file-upload-wrapper {
+   display: flex;
+   align-items: center;
+   border: 1px solid $border-color;
+   background-color: $input-bg-color;
+   border-radius: 4px;
+   padding: 2px;
+}
+
+.file-upload-button {
+   background-color: $primary-green;
+   color: white;
+   padding: 10px 15px;
+   border-radius: 4px;
+   cursor: pointer;
+   font-weight: normal;
+}
+
+.file-name {
+   margin-left: 15px;
+   font-size: 14px;
+   color: #aaa;
+}
+
+/* Định dạng cho Captcha */
+.captcha-wrapper {
+   display: flex;
+   align-items: center;
+   gap: 15px;
+
+   input {
+      flex: 1;
+   }
+}
+
+.captcha-image {
+   padding: 10px 20px;
+   background-color: #e0e0e0;
+   color: #333;
+   font-weight: bold;
+   border-radius: 4px;
+   font-style: italic;
+   letter-spacing: 2px;
+}
+
+/* Nút Submit */
+.submit-btn {
+   width: 100%;
+   padding: 15px;
+   background-color: $primary-green;
+   color: white;
+   border: none;
+   border-radius: 4px;
+   font-size: 18px;
+   font-weight: bold;
+   text-transform: uppercase;
+   cursor: pointer;
+   transition: background-color 0.3s ease;
+   margin-top: 20px;
+
+   &:hover {
+      background-color: $primary-green-hover;
+   }
+}
+
+/* Responsive cho màn hình nhỏ */
+@media (max-width: 600px) {
+   .form-row {
+      flex-direction: column; /* Chuyển 2 cột thành 1 cột */
+      gap: 0;
+   }
+}
+
+/* Thêm các style cho thông báo */
+.error-message,
+.success-message {
+   padding: 12px;
+   margin-bottom: 20px;
+   border-radius: 4px;
+   text-align: center;
+   font-weight: 500;
+   font-size: 15px;
+}
+
+.error-message {
+   color: #e74c3c;
+   background-color: #fdd;
+   border: 1px solid #e74c3c;
+}
+
+.success-message {
+   color: #0f5132;
+   background-color: #d1e7dd;
+   border: 1px solid #badbcc;
+}
+
+/* Style cho nút khi bị vô hiệu hóa */
+.submit-btn:disabled {
+   background-color: #ccc;
+   cursor: not-allowed;
+}

@@ -1,0 +1,156 @@
+/* Biến màu */
+$bg-color: #1a1d22;
+$container-bg: #2c2b29;
+$sidebar-bg: #333;
+$text-color: #e0e0e0;
+$text-light-color: #aaa;
+$primary-color: #8dc63f; // Màu xanh lá cây
+$border-color: #444;
+
+.userProfileContainer {
+   display: flex;
+   max-width: 1200px;
+   margin: 40px auto;
+   gap: 30px;
+   padding: 20px;
+   background-color: $container-bg;
+   border-radius: 8px;
+}
+
+/* Cột nội dung chính (bên trái) */
+.mainContent {
+   flex: 3; // Chiếm 3/4 không gian
+
+   & > h2 {
+      // Style cho thẻ h2 trực tiếp bên trong mainContent
+      color: $primary-color;
+      border-bottom: 2px solid $primary-color;
+      padding-bottom: 10px;
+      margin-top: 0;
+      text-transform: uppercase;
+      font-size: 1.2rem;
+   }
+}
+
+.infoContent {
+   display: flex;
+   justify-content: space-between;
+   margin-top: 20px;
+}
+
+.leftColumn {
+   .welcomeMessage {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      strong {
+         color: $primary-color;
+      }
+   }
+
+   .infoGrid {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: 15px 20px;
+      align-items: center;
+      color: $text-light-color;
+
+      strong {
+         color: $text-color;
+         font-weight: 500;
+      }
+
+      .redeemLink {
+         background-color: #c0392b;
+         color: white;
+         padding: 4px 8px;
+         text-decoration: none;
+         border-radius: 4px;
+         font-weight: bold;
+         font-size: 0.9rem;
+         transition: background-color 0.3s ease;
+         justify-self: start;
+
+         &:hover {
+            background-color: #e74c3c;
+         }
+      }
+   }
+}
+
+.rightColumn {
+   .avatarPlaceholder {
+      width: 100px;
+      height: 100px;
+      background-color: $sidebar-bg;
+      color: $text-light-color;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      border: 2px dashed $border-color;
+   }
+}
+
+/* Cột sidebar (bên phải) */
+.sidebar {
+   flex: 1; // Chiếm 1/4 không gian
+
+   & > h2 {
+      color: $primary-color;
+      border-bottom: 2px solid $primary-color;
+      padding-bottom: 10px;
+      margin-top: 0;
+      text-transform: uppercase;
+      font-size: 1.2rem;
+   }
+}
+
+.memberMenu {
+   list-style: none;
+   padding: 0;
+   margin-top: 20px;
+   background-color: $sidebar-bg;
+   border-radius: 5px;
+   overflow: hidden;
+
+   li {
+      border-bottom: 1px solid $border-color;
+      &:last-child {
+         border-bottom: none;
+      }
+
+      a {
+         display: block;
+         padding: 15px 20px;
+         color: $text-color;
+         text-decoration: none;
+         transition: background-color 0.2s;
+
+         &:hover {
+            background-color: $primary-color;
+            color: $bg-color;
+         }
+      }
+
+      .active {
+         background-color: $primary-color;
+         color: $bg-color;
+         font-weight: bold;
+      }
+   }
+}
+
+// Dành cho các thông báo loading, error
+.statusMessage {
+   min-height: 80vh;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   font-size: 1.5rem;
+   color: $text-color;
+
+   &.error {
+      color: #ff6b6b;
+   }
+}

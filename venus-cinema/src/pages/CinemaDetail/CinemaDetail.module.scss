@@ -1,0 +1,53 @@
+$bg-color: #222;
+$text-color: #ccc;
+$font-family: Arial, sans-serif;
+
+.pageWrapper {
+   background-color: $bg-color;
+   padding: 50px 20px;
+   font-family: $font-family;
+   color: $text-color;
+}
+
+.cinemaContainer {
+   max-width: 960px;
+   margin: 0 auto;
+   margin-top: 30px;
+}
+
+.contentWrapper {
+   line-height: 1.8;
+   font-size: 1rem;
+   margin-bottom: 40px;
+   text-align: justify;
+
+   p {
+      margin-top: 0;
+      margin-bottom: 1em;
+   }
+}
+
+.imageWrapper {
+   img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      margin-bottom: 10px;
+   }
+}
+
+// Dành cho các thông báo loading, error
+.status {
+   min-height: 80vh;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   font-size: 1.5rem;
+   color: $text-color;
+   background-color: $bg-color;
+
+   &.error {
+      color: #ff6b6b;
+   }
+}

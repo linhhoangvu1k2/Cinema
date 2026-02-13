@@ -1,0 +1,95 @@
+/* Vùng chứa chính của trang hệ thống rạp */
+.container_background {
+   background: #2c2b29;
+}
+.container {
+   width: 100%;
+   height: 100%;
+   padding: 20px;
+   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   background: #2c2b29;
+}
+
+/* Tiêu đề chính của trang */
+.pageTitle {
+   text-align: center;
+   font-size: 2.1rem;
+   color: #d9534f;
+   font-weight: 700;
+   text-transform: uppercase;
+   margin-bottom: 50px;
+}
+
+/* Danh sách các rạp */
+.cinemaList {
+   display: flex;
+   flex-direction: column;
+   gap: 20px; /* Khoảng cách giữa các rạp */
+   margin-left: 200px;
+}
+
+/* Kiểu cho từng rạp trong danh sách */
+.cinemaItem {
+   display: flex;
+   gap: 25px;
+   align-items: flex-start;
+   width: 1200px;
+   padding-bottom: 40px;
+
+   &:last-child {
+      border-bottom: none;
+   }
+}
+
+/* Vùng chứa và kiểu của ảnh */
+.imageWrapper {
+   flex-shrink: 0;
+}
+
+.cinemaImage {
+   width: 320px;
+   height: 230px;
+   object-fit: cover;
+   border-radius: 8px;
+   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+   &:hover {
+      cursor: pointer;
+   }
+}
+
+/* Vùng chứa thông tin chi tiết của rạp */
+.cinemaInfo {
+   .cinemaName {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-top: 0;
+      margin-bottom: 15px;
+      color: #fff;
+   }
+
+   .cinemaDetail {
+      margin: 5px 0;
+      font-size: 1rem;
+      color: #fff;
+      line-height: 1.6;
+
+      strong {
+         font-weight: 600;
+      }
+   }
+
+   .cinemaDescription {
+      margin-top: 10px;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #fff;
+      /* Giữ lại các lần xuống dòng từ dữ liệu */
+      white-space: pre-line;
+   }
+}
+
+.title_content {
+   color: #80b841;
+   font-size: 22px;
+}

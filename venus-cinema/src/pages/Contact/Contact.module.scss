@@ -1,0 +1,168 @@
+// Biến màu để dễ dàng thay đổi
+$primary-color: #97c03d;
+$background-color: #2b2b2b;
+$text-color: #ffffff;
+$input-bg-color: #1e1e1e;
+$input-border-color: #4a4a4a;
+
+// Mixin cho Flexbox
+@mixin flex-center($justify: center, $align: center, $direction: row) {
+   display: flex;
+   justify-content: $justify;
+   align-items: $align;
+   flex-direction: $direction;
+}
+
+.contactContainer {
+   background-color: $background-color;
+   color: $text-color;
+   padding: 40px;
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 50px;
+   font-family: Arial, sans-serif;
+   height: 100%;
+   border-radius: 8px;
+
+   // Responsive cho màn hình nhỏ
+   @media (max-width: 992px) {
+      grid-template-columns: 1fr;
+   }
+}
+
+// --- Phần thông tin bên trái ---
+.infoSection {
+   margin-left: 140px;
+   margin-bottom: 30px;
+   margin-top: 50px;
+
+   .title {
+      font-size: 28px;
+      font-weight: bold;
+      border-bottom: 2px solid $primary-color;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      display: inline-block;
+   }
+
+   .location {
+      margin-bottom: 25px;
+
+      .locationTitle {
+         font-size: 18px;
+         margin-bottom: 10px;
+         color: $primary-color;
+      }
+
+      p {
+         margin: 5px 0;
+         line-height: 1.6;
+         color: #ccc;
+      }
+   }
+
+   .map iframe {
+      border-radius: 5px;
+   }
+}
+
+// --- Phần form bên phải ---
+.formSection {
+   margin-right: 140px;
+   margin-top: 60px;
+   .requiredNote {
+      font-size: 14px;
+      font-style: italic;
+      margin-bottom: 20px;
+      color: #bbb;
+   }
+
+   .formGroup {
+      margin-bottom: 20px;
+   }
+
+   // Style chung cho input và textarea
+   input[type='text'],
+   input[type='tel'],
+   input[type='email'],
+   textarea {
+      width: 100%;
+      padding: 12px 15px;
+      background-color: $input-bg-color;
+      border: 1px solid $input-border-color;
+      border-radius: 4px;
+      color: $text-color;
+      font-size: 16px;
+      transition: border-color 0.3s ease;
+
+      &::placeholder {
+         color: #888;
+      }
+
+      &:focus {
+         outline: none;
+         border-color: $primary-color;
+      }
+   }
+
+   textarea {
+      resize: vertical; // Cho phép thay đổi chiều cao
+   }
+
+   .captchaGroup {
+      margin-bottom: 25px;
+
+      label {
+         display: block;
+         margin-bottom: 10px;
+         color: #ccc;
+      }
+
+      .captchaInput {
+         @include flex-center(space-between, center);
+         gap: 15px;
+
+         input {
+            flex-grow: 1;
+         }
+
+         .captchaImage {
+            height: 47px; // Cùng chiều cao với input
+            border-radius: 4px;
+         }
+      }
+   }
+
+   .submitButton {
+      width: 100%;
+      padding: 15px 20px;
+      background-color: $primary-color;
+      color: #000;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+
+      &:hover {
+         background-color: darken($primary-color, 10%);
+         transform: translateY(-2px);
+      }
+   }
+}
+
+// ... (các style đã có)
+
+.successMessage {
+   color: #97c03d; // Màu xanh lá cây
+   text-align: center;
+   margin-top: 15px;
+}
+
+.errorMessage {
+   color: #d9534f; // Màu đỏ
+   text-align: center;
+   margin-top: 15px;
+}

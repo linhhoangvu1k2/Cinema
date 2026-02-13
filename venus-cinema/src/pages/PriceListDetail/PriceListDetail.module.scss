@@ -1,0 +1,79 @@
+$bg-color: #222;
+$text-color: #e0e0e0;
+$text-light-color: #aaa;
+$font-family: Arial, sans-serif;
+
+.pageWrapper {
+   background-color: $bg-color;
+   padding: 40px 20px;
+   font-family: $font-family;
+   color: $text-color;
+}
+
+.container {
+   max-width: 960px;
+   margin: 0 auto;
+
+   h1 {
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 5px;
+   }
+
+   .effectiveDate {
+      font-size: 1rem;
+      color: $text-light-color;
+      text-align: center;
+      margin-top: 0;
+      margin-bottom: 30px;
+   }
+
+   .regulations {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: $text-light-color;
+      margin-bottom: 30px;
+      background-color: #333;
+      padding: 20px;
+      border-radius: 8px;
+
+      ul {
+         padding-left: 20px;
+      }
+      strong {
+         color: $text-color;
+      }
+   }
+
+   .mainImage,
+   .priceTableImage {
+      margin-bottom: 30px;
+      img {
+         width: 100%;
+         height: auto;
+         display: block;
+         border-radius: 5px;
+      }
+   }
+
+   .footerNotes {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: $text-light-color;
+      text-align: center;
+   }
+}
+
+.status {
+   min-height: 80vh;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   font-size: 1.5rem;
+   color: $text-color;
+   background-color: $bg-color;
+
+   &.error {
+      color: #ff6b6b;
+   }
+}

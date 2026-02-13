@@ -1,0 +1,216 @@
+// Variables (tùy chọn, để dễ quản lý màu sắc và kích thước)
+$bg-image: url(https://www.venuscinema.vn/images/film-bg.png);
+$content-1-bg: #333;
+$content-2-bg: #d16208; // Màu cam cho nút
+$text-color: #fff;
+$content-1-height: 40px;
+$content-2-height: 35px;
+$content-width: 280px;
+$font-size: 16px;
+$margin-side: 70px;
+$tab-active-color: #d16208; // Màu cam cho tab active
+
+// ===================================================
+// 1. STYLE CHO CÁC NÚT TAB (MỚI THÊM)
+// ===================================================
+.tabs-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 0 20px 0;
+    background-color: #0c0f13; // Nền tối
+    gap: 20px;
+}
+
+.tab-button {
+    font-size: 20px;
+    font-weight: 600;
+    color: #aaa; // Màu chữ tab không active
+    background-color: transparent;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s ease;
+
+    &:hover {
+        color: $text-color;
+    }
+
+    // Gạch chân khi active
+    &.active {
+        color: $tab-active-color;
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70%;
+            height: 3px;
+            background-color: $tab-active-color;
+        }
+    }
+}
+
+// ===================================================
+// 2. CONTAINER CHÍNH (ĐIỀU CHỈNH)
+// (Chứa danh sách rạp HOẶC danh sách phim)
+// ===================================================
+.container-children {
+    width: 100vw;
+    min-height: 725px; // ✅ SỬA: Đổi từ height sang min-height
+    height: auto; // Cho phép nội dung dãn ra
+    background-image: $bg-image;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center; // ✅ SỬA: Đổi sang center
+    align-items: flex-start; // ✅ SỬA: Căn lề trên
+    color: $text-color;
+    padding: 50px 20px; // Thêm padding
+    flex-wrap: wrap; // Cho phép các item xuống dòng (cho cả rạp và phim)
+    gap: 30px; // Thêm khoảng cách giữa các item
+}
+
+// ===================================================
+// 3. STYLE CHO TAB "LỊCH CHIẾU THEO RẠP" (Code cũ)
+// ===================================================
+.content-1 {
+    background-color: $content-1-bg;
+    width: $content-width;
+    height: $content-1-height;
+    font-size: $font-size;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 7px;
+}
+
+.content-2 {
+    background-color: $content-2-bg;
+    width: $content-width;
+    height: $content-2-height;
+    font-size: 17px;
+
+    a {
+        color: $text-color;
+        text-decoration: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding-top: 5px;
+        height: 100%;
+        transition: background-color 0.2s;
+
+        &:hover {
+            background-color: darken($content-2-bg, 10%);
+        }
+    }
+
+    i {
+        margin: 7px;
+    }
+}
+
+// ✅ BỎ: .khoi-1 và .khoi-4 vì đã dùng justify-content: center và gap
+// Bạn có thể giữ lại nếu muốn căn lề đặc biệt
+/*
+.khoi-1 {
+    margin-left: $margin-side;
+}
+.khoi-4 {
+    margin-right: $margin-side;
+}
+*/
+
+// ===================================================
+// 4. STYLE CHO TAB "LỊCH CHIẾU THEO PHIM" (MỚI THÊM)
+// ===================================================
+.movie-grid {
+    width: 100%;
+    max-width: 1200px; // Giới hạn chiều rộng tối đa
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px; // Khoảng cách giữa các thẻ phim
+}
+
+.movie-card {
+    width: 250px; // Kích thước thẻ phim
+    background: rgba(10, 10, 10, 0.7);
+    border-radius: 8px;
+    overflow: hidden;
+    color: $text-color;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.poster-container {
+    width: 100%;
+    height: 375px; // Chiều cao cố định cho poster
+    overflow: hidden;
+
+    // Class .size cũ, giờ đổi tên thành img
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+
+        &:hover {
+            transform: scale(1.05);
+        }
+    }
+}
+
+.text-tex {
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    padding: 15px 10px;
+    // Căn cho text-tex luôn ở trên nút Mua vé
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    padding: 12px 10px;
+    background-color: $content-2-bg; // Dùng chung màu cam
+    color: $text-color;
+    text-align: center;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+
+    i {
+        margin-right: 8px;
+    }
+
+    &:hover {
+        background-color: darken($content-2-bg, 10%);
+    }
+}
+
+// ===================================================
+// 5. STYLE CHO THÔNG BÁO (MỚI THÊM)
+// ===================================================
+.statusMessage {
+    font-size: 1.2rem;
+    color: #eee;
+    padding: 40px;
+    text-align: center;
+    width: 100%;
+
+    &.error {
+        color: #ff8a8a; // Màu đỏ nhạt cho lỗi
+    }
+}

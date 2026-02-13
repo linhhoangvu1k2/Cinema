@@ -1,0 +1,151 @@
+// AdminDashboard.module.scss
+
+// Variables
+$primary-bg: #2c2b29;
+$sidebar-bg: #1a1a1a;
+$header-bg: #333;
+$accent-color: #8dd800; // Màu xanh lá chủ đạo
+$text-color: #fff;
+$hover-color: #0db5ff; // Màu xanh dương cho hiệu ứng hover
+
+.dashboardWrapper {
+   display: flex;
+   flex-direction: column;
+   min-height: 100vh; // Đảm bảo chiếm toàn bộ chiều cao viewport
+   background-color: $primary-bg;
+   color: $text-color;
+   font-family: Arial, sans-serif;
+}
+
+.adminHeader {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   padding: 15px 30px;
+   background-color: $header-bg;
+   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+   z-index: 1000; // Đảm bảo header nằm trên cùng
+}
+
+.systemTitle {
+   margin: 0;
+   font-size: 24px;
+   color: $accent-color;
+}
+
+.headerRight {
+   display: flex;
+   align-items: center;
+}
+
+.adminUser {
+   margin-right: 20px;
+   font-size: 16px;
+}
+
+.logoutButton {
+   background-color: transparent;
+   border: 1px solid $text-color;
+   color: $text-color;
+   padding: 8px 15px;
+   border-radius: 5px;
+   cursor: pointer;
+   transition: background-color 0.3s ease, color 0.3s ease;
+
+   &:hover {
+      background-color: $text-color;
+      color: $header-bg;
+   }
+}
+
+.mainContentArea {
+   display: flex;
+   flex: 1; // Chiếm hết không gian còn lại theo chiều dọc
+}
+
+.sidebar {
+   width: 250px;
+   background-color: $sidebar-bg;
+   padding: 20px 0;
+   box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+}
+
+.sidebarNav {
+   .navList {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+   }
+
+   .navItem {
+      margin-bottom: 5px;
+   }
+
+   .navLink {
+      display: flex;
+      align-items: center;
+      padding: 12px 20px;
+      color: $text-color;
+      text-decoration: none;
+      font-size: 16px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+
+      i {
+         // Icon Font Awesome
+         margin-right: 10px;
+         font-size: 18px;
+      }
+
+      &:hover {
+         background-color: darken($sidebar-bg, 5%);
+         color: $hover-color;
+      }
+
+      &.active {
+         background-color: $accent-color;
+         color: #000; // Màu chữ đen trên nền xanh lá active
+         border-left: 5px solid lighten($accent-color, 10%);
+         padding-left: 15px; // Giảm padding để bù lại border-left
+         pointer-events: none; // Không cho click vào link active
+      }
+   }
+}
+
+.contentSection {
+   flex: 1; // Chiếm hết không gian còn lại theo chiều ngang
+   padding: 30px;
+   background-color: $primary-bg;
+   overflow-y: auto; // Cho phép cuộn nếu nội dung quá dài
+}
+
+.contentTitle {
+   font-size: 28px;
+   margin-bottom: 30px;
+   color: $accent-color;
+}
+
+.dashboardCards {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); // Responsive grid
+   gap: 20px;
+}
+
+.card {
+   background-color: $header-bg; // Nền card
+   padding: 25px;
+   border-radius: 8px;
+   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+   text-align: center;
+
+   h3 {
+      margin-top: 0;
+      font-size: 20px;
+      color: lighten($text-color, 10%);
+   }
+
+   p {
+      font-size: 32px;
+      font-weight: bold;
+      color: $accent-color;
+   }
+}

@@ -1,0 +1,112 @@
+// MovieDetail.module.scss
+
+.body-detail {
+   background-image: url('https://www.venuscinema.vn/images/khuyenmai-bg.png');
+   background-repeat: no-repeat;
+   background-size: cover;
+   font-size: 15px;
+   color: #fff;
+   width: 100%;
+   min-height: 800px;
+   padding-bottom: 50px; // Thêm padding để nội dung không bị dính sát đáy
+   display: flex;
+   justify-content: left;
+   align-items: flex-start;
+}
+
+.img-detail-movie {
+   width: 287px;
+   height: 403px;
+   margin-top: 200px;
+   margin-left: 100px;
+   object-fit: cover;
+   border-radius: 8px; // Thêm bo góc cho đẹp
+   margin-left: 190px;
+}
+
+// Container cho toàn bộ cột thông tin bên phải
+.info-container {
+   display: flex;
+   flex-direction: column;
+   margin-left: 30px;
+   margin-top: 160px;
+}
+
+.info-move-1 {
+   h1 {
+      color: #fff;
+      font-size: 2.2em; // Tăng kích thước cho nổi bật
+      margin-bottom: 20px;
+   }
+}
+
+// --- PHẦN STYLE MỚI ĐỂ CĂN CHỈNH THẲNG HÀNG ---
+.info-grid {
+   display: grid;
+   // Cột 1 (nhãn) sẽ có độ rộng bằng nội dung dài nhất trong cột đó
+   // Cột 2 (giá trị) sẽ chiếm hết phần không gian còn lại
+   grid-template-columns: max-content 1fr;
+   gap: 10px 20px; // 10px khoảng cách dòng, 20px khoảng cách cột
+   font-size: 17px;
+   line-height: 1.5;
+
+   // Style cho nhãn (cột 1)
+   span:nth-child(odd) {
+      font-weight: bold;
+      color: #ccc; // Màu nhạt hơn cho nhãn
+   }
+}
+
+.rating-t18 {
+   color: red;
+   font-weight: bold;
+}
+
+// Mô tả phim
+.movie-description {
+   margin-top: 20px; // Tạo khoảng cách với lưới thông tin
+   font-size: 16px;
+   line-height: 1.6;
+   max-width: 800px; // Giới hạn chiều rộng cho dễ đọc
+}
+
+// --- PHẦN STYLE CHO CÁC NÚT BẤM ---
+.info-move-2 {
+   display: flex;
+   gap: 15px;
+   margin-top: 30px; // Tăng khoảng cách
+}
+
+.button-movie-1 {
+   background-color: greenyellow;
+   width: 150px;
+   height: 40px;
+   border-radius: 20px;
+   border: none;
+   cursor: pointer;
+   transition: all 0.3s ease;
+   font-weight: normal;
+   color: #000;
+}
+
+.button-movie-2 {
+   background-color: greenyellow;
+   // width: 450px; // Bỏ width cố định để nó tự co giãn
+   padding: 0 25px; // Dùng padding thay cho width
+   height: 40px;
+   border-radius: 20px;
+   border: none;
+   cursor: pointer;
+   transition: all 0.3s ease;
+   font-weight: normal;
+   color: #000;
+   white-space: nowrap; // Ngăn không cho chữ xuống dòng
+}
+
+.button-movie-1:hover,
+.button-movie-2:hover {
+   font-weight: 550;
+   cursor: pointer;
+   color: #fff;
+   background-color: darken(greenyellow, 10%);
+}

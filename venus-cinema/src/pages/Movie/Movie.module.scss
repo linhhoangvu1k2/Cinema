@@ -1,0 +1,153 @@
+// Variables
+$button-bg-color: #8dc641;
+$button-hover-bg-color: #7ab332;
+$tab-bg-color: rgba(255, 255, 255, 0.1);
+$tab-active-bg-color: #8dc641;
+$text-color: aliceblue;
+
+// Class bọc toàn bộ trang Phim
+.phim-wrapper {
+   background-image: url('https://www.venuscinema.vn/images/khuyenmai-bg.png');
+   background-size: cover;
+   background-attachment: fixed;
+   background-position: center;
+   color: $text-color;
+   font-family: 'Times New Roman', Times, serif;
+   min-height: 100vh;
+   display: flex;
+   flex-direction: column;
+}
+
+// Container chính cho nội dung trang
+.movie-page-container {
+   max-width: 1200px;
+   width: 100%;
+   margin: 150px auto 50px auto;
+   padding: 0 20px;
+   box-sizing: border-box;
+   flex-grow: 1;
+}
+
+// Container cho các nút tab
+.tabs-container {
+   display: flex;
+   justify-content: center;
+   gap: 10px;
+   margin-bottom: 40px;
+}
+
+// Style cho từng nút tab
+.tab-button {
+   padding: 10px 20px;
+   background-color: transparent;
+   border: 1px solid $button-bg-color;
+   color: $text-color;
+   cursor: pointer;
+   border-radius: 20px;
+   font-size: 1rem;
+   font-weight: bold;
+   transition: all 0.3s ease;
+
+   &:hover {
+      background-color: $tab-bg-color;
+   }
+
+   &.active {
+      background-color: $tab-active-bg-color;
+      color: #000;
+      border-color: $tab-active-bg-color;
+   }
+}
+
+// Lưới hiển thị các phim
+.movie-grid {
+   display: grid;
+   grid-template-columns: repeat(5, 1fr);
+   gap: 40px 30px; // Tăng khoảng cách dọc để có không gian cho tên phim 2 dòng
+}
+
+// --- PHẦN CHỈNH SỬA CHÍNH ---
+
+// Style cho từng card phim
+.movie-card {
+   display: flex; // Sử dụng Flexbox để điều khiển layout bên trong
+   flex-direction: column; // Sắp xếp các phần tử (ảnh, chữ, nút) theo chiều dọc
+   height: 100%; // Đảm bảo card cao bằng nhau trong cùng 1 hàng
+}
+
+.poster-container {
+   margin-bottom: 15px;
+}
+
+// Class cho ảnh (GIỮ NGUYÊN)
+// Các thuộc tính này đảm bảo tất cả ảnh đều có cùng 1 kích thước và tỷ lệ
+.size {
+   width: 100%;
+   height: auto;
+   aspect-ratio: 250 / 350; // Giữ tỷ lệ khung hình 250x350
+   object-fit: cover; // Tự động cắt ảnh cho vừa khung hình mà không bị méo
+   display: block;
+   border-radius: 8px;
+}
+
+// Class cho tiêu đề phim (ĐÃ SỬA)
+.text-tex {
+   width: 100%;
+   font-weight: bold;
+   font-size: 1.1rem;
+
+   // Quan trọng: Cho phép tên phim chiếm không gian còn lại
+   flex-grow: 1;
+   // Cho phép tên phim xuống dòng nếu cần
+   white-space: normal;
+   text-align: center;
+   // Căn giữa tên phim theo chiều dọc (nếu chỉ có 1 dòng)
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   margin-bottom: 15px;
+}
+
+a {
+   text-decoration: none;
+   color: inherit; // kế thừa màu chữ của .text-tex
+   display: inline-block; // đảm bảo vùng bấm rõ ràng
+}
+
+// Nút Mua vé
+.btn {
+   width: 100%;
+   max-width: 230px;
+   height: 45px;
+   border-radius: 20px;
+   background-color: $button-bg-color;
+   color: white;
+   border: none;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   gap: 8px;
+   text-decoration: none;
+   transition: background-color 0.3s ease;
+   margin-left: 0;
+
+   // Quan trọng: Giữ nút ở dưới cùng của card
+   margin-top: auto;
+
+   &:hover {
+      background-color: $button-hover-bg-color;
+      cursor: pointer;
+      color: white;
+   }
+}
+
+// Dành cho thông báo loading/lỗi
+.message {
+   text-align: center;
+   font-size: 1.5rem;
+   padding: 50px;
+
+   &.error {
+      color: #ff6b6b;
+   }
+}

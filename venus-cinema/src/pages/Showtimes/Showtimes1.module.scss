@@ -1,0 +1,233 @@
+/* Biến màu (Giữ nguyên) */
+$primary-bg: #1a0033;
+$secondary-bg: #2c005a;
+$text-color: #fff;
+$accent-color: #8dc641;
+$border-color: #4a0099;
+$hover-color: darken($accent-color, 10%);
+
+/* Giữ nguyên */
+.showtimesPage {
+   background-image: url('https://www.venuscinema.vn/images/film-bg.png');
+   color: $text-color;
+   padding-bottom: 50px;
+}
+
+/* Giữ nguyên */
+.dateSelector {
+   background-color: $secondary-bg;
+   padding: 30px 0;
+   text-align: center;
+   background-image: url('https://www.venuscinema.vn/images/film-bg.png');
+
+   h2 {
+      text-transform: uppercase;
+      font-size: 1rem;
+      margin-bottom: 30px;
+      color: $accent-color;
+   }
+
+   .datesContainer {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+   }
+
+   .dateItem {
+      background-color: transparent;
+      border: solid 2px transparent;
+      border-radius: 8px;
+      padding: 10px 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      min-width: 70px;
+      margin: 8px;
+
+      .day {
+         font-size: 2rem;
+      }
+      .month {
+         font-size: 0.9rem;
+      }
+      .dayOfWeek {
+         font-size: 0.8rem;
+         color: #ccc;
+         margin-bottom: 9px;
+      }
+
+      &:hover {
+         border-color: $accent-color;
+      }
+
+      &.active {
+         border-color: $accent-color;
+         color: #fff;
+
+         .dayOfWeek {
+            color: #fff;
+         }
+      }
+   }
+}
+
+/* ✅ LOẠI BỎ: Toàn bộ các class .cinemaSelector, .cinemaItem đã bị xóa */
+
+/* Giữ nguyên */
+.movieClassfication {
+   padding: 12px 0px;
+   width: 80%;
+   font-size: 15px;
+   color: #f8e607;
+   border: solid 1px #f8090f;
+   text-align: center;
+   font-family: 'Hel-B';
+   width: 55px;
+   height: 40px;
+}
+
+/* Giữ nguyên */
+.movie_style_time_classfacation {
+   margin: 6px;
+   display: flex;
+   i {
+      margin: 3px;
+      font-size: 12px;
+   }
+}
+
+/* Giữ nguyên */
+.movie_time {
+   font-size: 11px;
+   margin-left: 2px;
+   margin-top: 2.5px;
+}
+
+/* Giữ nguyên */
+.movieList {
+   max-width: 1100px;
+   margin: 50px auto 0;
+   padding: 0 15px;
+}
+
+/* Giữ nguyên */
+.movieItem {
+   display: grid;
+   grid-template-columns: 0.35fr 1.5fr;
+   gap: 30px;
+   padding: 20px 0;
+
+   &:last-child {
+      border-bottom: none;
+   }
+}
+
+/* Giữ nguyên */
+.movieInfo {
+   display: flex;
+   gap: 20px;
+   align-items: center;
+
+   .poster {
+      width: 90%;
+      height: auto;
+      aspect-ratio: 2/3;
+      object-fit: cover;
+      border-radius: 8px;
+
+      &:hover {
+         cursor: pointer;
+      }
+   }
+
+   .details {
+      h3 {
+         font-size: 1rem;
+         margin: 10px 0 10px 0;
+
+         &:hover {
+            cursor: pointer;
+         }
+      }
+      .classification {
+         background-color: red;
+         color: $text-color;
+         padding: 3px 8px;
+         border-radius: 4px;
+         font-size: 0.8rem;
+         font-weight: bold;
+      }
+   }
+}
+
+/* Giữ nguyên */
+.item_slot {
+}
+
+/* SỬA: Khôi phục lại .slots về trạng thái ban đầu */
+.showtimeSlots {
+   p {
+      padding: 3px 2px;
+      background: rgba(0, 0, 0, 0.2);
+      color: #fff;
+      text-align: center;
+      font-size: 10px;
+      font-family: 'Hel-B';
+      float: left;
+      border: solid 1px #666;
+      width: 100%;
+      border-top: none;
+      transform: scaleY(0.9);
+      margin-top: -2px;
+   }
+
+   .slots {
+      /* ✅ SỬA: Trả về style gốc để các suất chiếu nằm ngang */
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+   }
+
+   .slot {
+      display: block;
+      color: #ddd;
+      background: #444;
+      border: solid 1px #666;
+      float: left;
+      padding: 5px 10px;
+      font-size: 13px;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+
+      &:hover {
+         background-color: $accent-color;
+         color: #000;
+         border-color: $accent-color;
+      }
+   }
+}
+
+/* ✅ LOẠI BỎ: Các class .cinemaGroup, .cinemaGroupName, .cinemaSlotsContainer không còn cần thiết */
+
+/* Giữ nguyên */
+.statusMessage {
+   text-align: center;
+   font-size: 1.5rem;
+   padding: 50px 0;
+
+   &.error {
+      color: red;
+   }
+}
+
+/* Giữ nguyên */
+@media (max-width: 992px) {
+   .movieItem {
+      grid-template-columns: 1fr;
+   }
+   .dateSelector .datesContainer {
+      flex-wrap: wrap;
+      gap: 15px;
+      padding: 0 20px;
+   }
+}

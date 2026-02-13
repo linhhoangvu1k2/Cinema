@@ -1,0 +1,62 @@
+// TicketPrices.module.scss
+
+.body-fake {
+   background: #2c2b29;
+   color: #fff;
+   width: 100%; // Hoặc 100vw nếu muốn chiếm toàn bộ chiều rộng viewport
+   height: 900px;
+   padding-bottom: 20px; // Thêm padding dưới để có khoảng trống cuối cùng nếu cần
+}
+
+.section-title {
+   // Class cho h2 "Bảng giá vé"
+   padding-top: 50px;
+   margin-bottom: 80px;
+   margin-top: 0;
+   text-align: center;
+   color: greenyellow;
+}
+
+.content-khuyenmai {
+   display: flex;
+   justify-content: left; // Căn giữa các item theo chiều ngang
+   align-items: flex-start; // Căn chỉnh các item ở phía trên
+   margin-bottom: 20px; // Giảm khoảng cách giữa các phần tử khuyến mãi
+   margin-top: 20px;
+   margin-left: 270px;
+   gap: 20px; // Thêm khoảng cách giữa ảnh và nội dung
+   flex-wrap: wrap; // Cho phép các item xuống dòng trên màn hình nhỏ
+
+   // Style cho div con chứa ảnh và nội dung
+   > div {
+      // Để căn chỉnh nội dung (ảnh và text) trong mỗi cặp
+      display: flex;
+      align-items: center; // Căn giữa nội dung theo chiều dọc
+   }
+}
+
+.image {
+   // Class cho thẻ img
+   width: 206px;
+   height: 150px;
+   object-fit: cover; // Đảm bảo ảnh không bị méo
+}
+
+.noidung {
+   margin-left: 20px;
+   max-width: 250px; // Đặt max-width cho nội dung để tránh tràn
+   word-wrap: break-word; // Cho phép chữ tự động xuống dòng
+}
+
+// Nếu bạn muốn mỗi "khuyenmai" item có background riêng hoặc box-shadow, thêm vào đây:
+/*
+.content-khuyenmai {
+  background-color: rgba(0, 0, 0, 0.4); // Nền hơi mờ
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  width: fit-content; // Tự động điều chỉnh chiều rộng
+  max-width: 90%; // Giới hạn chiều rộng tối đa
+}
+*/

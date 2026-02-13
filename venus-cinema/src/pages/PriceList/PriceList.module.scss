@@ -1,0 +1,103 @@
+// Biến màu
+$background-color: #222;
+$text-color: #f0f0f0;
+$primary-color: #97c03d; // Màu xanh lá cây
+$secondary-text-color: #aaa;
+
+.pricePage {
+   background-color: $background-color;
+   color: $text-color;
+   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   padding: 50px 20px;
+   min-height: 100vh;
+}
+
+.pageTitle {
+   font-size: 1.6rem;
+   text-align: center;
+   margin-bottom: 50px;
+   text-transform: uppercase;
+   font-weight: 600;
+   position: relative;
+   display: inline-block;
+   left: 50%;
+   transform: translateX(-50%);
+
+   // Tạo gạch chân màu xanh
+   &::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background-color: $primary-color;
+      border-radius: 2px;
+   }
+}
+
+.listContainer {
+   max-width: 900px;
+   margin: 0 auto;
+   margin-left: 140px;
+}
+
+.priceItem {
+   display: flex;
+   align-items: center;
+   margin-bottom: 40px;
+   gap: 30px;
+
+   // Responsive: Chuyển sang layout dọc trên màn hình nhỏ
+   @media (max-width: 768px) {
+      flex-direction: column;
+      text-align: center;
+      gap: 15px;
+   }
+}
+
+.imageWrapper {
+   flex-shrink: 0; // Ngăn ảnh bị co lại
+}
+
+.priceImage {
+   width: 300px; // Kích thước ảnh
+   height: auto;
+   border-radius: 8px;
+   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+   transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+   &:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+   }
+
+   @media (max-width: 768px) {
+      width: 100%;
+      max-width: 400px;
+   }
+}
+
+.priceDetails {
+   a {
+      text-decoration: none;  // Bỏ gạch chân cho toàn bộ link
+      color: inherit;         // Giữ nguyên màu chữ bên trong
+      display: block;         // Đảm bảo link bao quanh h2 và p gọn gàng
+   }
+   .locationTitle {
+      font-size: 1.1rem;
+      margin: 0 0 10px 0;
+      font-weight: 500;
+      color: #fff;
+      text-decoration: none;
+   }
+
+   .effectiveDate {
+      font-size: 1rem;
+      color: $secondary-text-color;
+      margin: 0;
+      color: #fff;
+   }
+}

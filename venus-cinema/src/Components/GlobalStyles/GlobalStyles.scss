@@ -1,0 +1,18 @@
+@import 'normalize.css';
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+$primary-font: 'Hel', Arial, Helvetica, sans-serif;
+$default-text-color: white;
+
+* {
+   box-sizing: border-box;
+}
+
+body,
+html {
+   font-family: $primary-font;
+   margin: 0;
+   color: $default-text-color;
+   overflow-x: hidden;
+   font-size: 15px;
+}

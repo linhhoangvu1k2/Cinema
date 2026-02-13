@@ -1,0 +1,299 @@
+/* --- BIẾN MÀU VÀ FONT --- */
+:root {
+   --bg-color: #1a1d22;
+   --text-color: #ffffff;
+   --primary-green: #8dc63f;
+   --dark-gray: #333840;
+   --medium-gray: #4a515c;
+   --light-gray: #6b7380;
+   --seat-available: #4a515c;
+   --seat-selected: #ff9800;
+   --seat-vip: #e53935;
+   --seat-sold: #ff6f00;
+   --font-main: 'Roboto', sans-serif;
+}
+
+/* --- THIẾT LẬP CƠ BẢN --- */
+.bookingContainer {
+   width: 100%;
+   max-width: 100%;
+   margin: 0 auto;
+   font-family: var(--font-main);
+   padding: 2rem;
+   color: var(--text-color);
+   background: #2c2b29;
+}
+
+/* --- THANH TIẾN TRÌNH --- */
+.progressBar {
+   display: flex;
+   justify-content: center;
+   margin-bottom: 2.5rem;
+}
+
+.step {
+   display: flex;
+   align-items: center;
+   color: var(--light-gray);
+   position: relative;
+   padding: 0 4rem;
+
+   &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: -25px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50px;
+      height: 2px;
+      background-color: #444;
+   }
+}
+
+.stepNumber {
+   width: 30px;
+   height: 30px;
+   border-radius: 50%;
+   background-color: var(--medium-gray);
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   margin-right: 0.5rem;
+   font-weight: 700;
+}
+
+.step.active {
+   color: var(--text-color);
+
+   .stepNumber {
+      background-color: var(--primary-green);
+   }
+   .stepLabel {
+      font-weight: 700;
+   }
+}
+
+/* --- BỐ CỤC CHÍNH --- */
+.mainContent {
+   display: flex;
+   gap: 2rem;
+}
+
+.seatingChart {
+   flex-grow: 1;
+   margin-left: 140px;
+}
+
+.sidebar {
+   width: 320px;
+   flex-shrink: 0;
+}
+
+/* --- KHU VỰC CHỌN GHẾ --- */
+.title {
+   color: var(--primary-green);
+   font-weight: 900;
+   text-transform: uppercase;
+   border-left: 4px solid var(--primary-green);
+   padding-left: 1rem;
+   margin-bottom: 1.5rem;
+}
+.legend {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 1.5rem;
+   margin-bottom: 1rem;
+   font-size: 0.9rem;
+   color: #ccc;
+   justify-content: space-around;
+   align-items: center;
+   background: #000;
+   padding: 15px;
+   border-radius: 6px;
+}
+
+.legendItem {
+   display: flex;
+   align-items: center;
+   gap: 0.5rem;
+}
+
+.seat {
+   // Dùng chung cho cả ghế thật và ghế trong legend
+   width: 20px;
+   height: 20px;
+}
+
+.note {
+   background-color: rgba(0, 0, 0, 0.2);
+   padding: 0.75rem;
+   border-radius: 4px;
+   font-size: 0.8rem;
+   margin-bottom: 2rem;
+   color: #ccc;
+}
+
+.screenContainer {
+   display: flex;
+   justify-content: center;
+   margin-bottom: 1rem;
+}
+
+.screen {
+   background-color: #222;
+   color: var(--light-gray);
+   padding: 0.5rem 0;
+   width: 60%;
+   text-align: center;
+   font-weight: 700;
+   letter-spacing: 0.2rem;
+   border-top: 3px solid var(--medium-gray);
+   border-radius: 15px 15px 0 0;
+   box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+}
+
+.seatsGrid {
+   display: flex;
+   flex-direction: column;
+   gap: 0.5rem;
+   align-items: center;
+      margin-bottom: 100px;
+}
+
+.row {
+   display: flex;
+   align-items: center;
+   gap: 0.5rem;
+}
+
+.rowLabel {
+   width: 20px;
+   text-align: center;
+   color: var(--light-gray);
+}
+
+.seat {
+   width: 30px;
+   height: 25px;
+   background-color: var(--seat-available);
+   border-top-left-radius: 5px;
+   border-top-right-radius: 5px;
+   cursor: pointer;
+   transition: background-color 0.2s;
+   border: 1px solid #666;
+   color: white;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   font-size: 0.7rem;
+
+   &:not(.sold):hover {
+      background-color: var(--light-gray);
+   }
+}
+
+.vip {
+   background-color: var(--seat-vip);
+   border-color: #f57c7a;
+   &:not(.sold):hover {
+      background-color: #ff5252;
+   }
+}
+
+.selected {
+   background-color: var(--seat-selected) !important; // Ghi đè các màu khác
+   border-color: #ffb74d;
+}
+
+.sold {
+   background-color: var(--seat-sold);
+   cursor: not-allowed;
+   border-color: #ff8a33;
+}
+
+.aisle {
+   width: 30px;
+}
+
+/* --- THANH BÊN (SIDEBAR) --- */
+.sidebar h2 {
+   font-size: 1.5rem;
+   font-weight: 900;
+   margin-bottom: 0.5rem;
+}
+
+.movieInfo p {
+   color: #ccc;
+   font-size: 0.9rem;
+   line-height: 1.5;
+}
+
+.orderSummary {
+   background-color: var(--dark-gray);
+   border-radius: 8px;
+   margin-top: 1.5rem;
+   padding: 1rem;
+}
+
+.orderSummary h3 {
+   text-transform: uppercase;
+   font-weight: 700;
+   border-bottom: 1px solid var(--medium-gray);
+   padding-bottom: 1rem;
+   margin-bottom: 1rem;
+}
+
+.selectedSeatsInfo {
+   min-height: 80px;
+   margin-bottom: 1rem;
+
+   p {
+      color: var(--light-gray);
+   }
+   ul {
+      list-style: none;
+      padding: 0;
+   }
+   li {
+      background-color: var(--medium-gray);
+      padding: 0.5rem;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+   }
+}
+
+.total {
+   display: flex;
+   justify-content: space-between;
+   font-size: 1.2rem;
+   font-weight: 700;
+   margin-top: 1rem;
+   padding-top: 1rem;
+   border-top: 1px solid var(--medium-gray);
+}
+
+.totalPrice {
+   color: var(--primary-green);
+}
+
+.confirmBtn {
+   width: 100%;
+   background-color: var(--primary-green);
+   color: var(--bg-color);
+   border: none;
+   padding: 1rem;
+   border-radius: 8px;
+   font-size: 1.1rem;
+   font-weight: 700;
+   text-transform: uppercase;
+   cursor: pointer;
+   transition: background-color 0.2s;
+   margin-top: 1rem;
+
+   &:hover {
+      background-color: #76a831;
+   }
+}

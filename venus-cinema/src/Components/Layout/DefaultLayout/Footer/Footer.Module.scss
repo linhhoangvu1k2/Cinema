@@ -1,0 +1,182 @@
+/* frontend/src/components/Footer.scss */
+
+/* Variables */
+$footer-bg-color: #121212;
+$footer-text-color: #b8b8b8;
+$footer-highlight-color: #81b749; // Màu xanh lá cây nổi bật
+
+.footer {
+   background-image: url('https://www.venuscinema.vn/images/footer-bg.png');
+   background-repeat: no-repeat;
+   background-size: cover;
+   background-color: $footer-bg-color;
+   color: $footer-text-color;
+   font-size: 14px;
+   font-family: 'Hel', Arial, Helvetica, sans-serif;
+
+   .container {
+      position: relative;
+      max-width: 1200px; // Đảm bảo container có chiều rộng tối đa
+      margin: 0 auto; // Căn giữa container
+      padding: 0 15px; // Thêm padding hai bên cho container
+   }
+
+   .logo_footer {
+      // Điều chỉnh vị trí logo theo thiết kế của bạn.
+      // Cần lưu ý các giá trị fixed (top, left) có thể không responsive tốt.
+      // Cân nhắc sử dụng flexbox hoặc grid để bố cục responsive hơn.
+      position: absolute;
+      height: 90px;
+      width: 290px;
+      top: -45px; // Vị trí âm để logo nằm phía trên footer chính
+      left: 50%; // Căn giữa theo chiều ngang
+      transform: translateX(-50%); // Điều chỉnh lại vị trí để căn giữa chính xác
+
+      img {
+         height: 100%;
+         width: 100%;
+         object-fit: contain; // Giữ tỷ lệ ảnh
+      }
+   }
+
+   // Class mới cho flexbox chính của footer
+   .footer-main-content {
+      display: flex;
+      justify-content: center; // Căn giữa các cột
+      flex-wrap: wrap; // Cho phép các cột xuống dòng
+      margin-top: 0px; // Khoảng cách từ logo xuống (nếu logo đặt âm)
+      padding-top: 50px; // Thêm padding trên để tạo không gian với logo
+   }
+
+   .footer-col {
+      // Đây là các cột như col-md-4, col-md-3, col-md-2 bạn đã dùng trong HTML
+      padding: 0 30px; // Khoảng cách giữa các cột
+      margin-bottom: 30px; // Khoảng cách dưới mỗi cột
+
+      // Responsive columns - mô phỏng Bootstrap grid
+      // Bạn có thể tùy chỉnh các breakpoint này
+      width: 100%; // Mặc định trên mobile
+      @media (min-width: 576px) {
+         // Small devices (landscape phones, 576px and up)
+         width: 50%; // 2 cột
+      }
+      @media (min-width: 768px) {
+         // Medium devices (tablets, 768px and up)
+         // Tùy chỉnh theo col-md của bạn
+         &.col-md-4 {
+            width: 33.333333%;
+         }
+         &.col-md-3 {
+            width: 25%;
+         }
+         &.col-md-2 {
+            width: 20.666667%;
+         }
+      }
+   }
+
+   h5 {
+      color: $footer-highlight-color;
+      margin-bottom: 15px;
+      font-size: 16px;
+   }
+
+   a,
+   p {
+      color: $footer-text-color;
+      text-decoration: none;
+      margin-bottom: 6px;
+      display: block; // Đảm bảo mỗi link/p trên một dòng
+   }
+
+   a:hover {
+      color: $footer-highlight-color;
+   }
+
+   i {
+      color: $footer-highlight-color;
+      margin-right: 8px;
+   }
+
+   .bottom-bar {
+      color: black; // Màu đen cho chữ (thường dùng trong nền sáng)
+      padding: 15px 0;
+      text-align: center;
+      background-color: #333; // Thêm màu nền để chữ đen hiển thị
+   }
+
+   .social-icons {
+      display: flex;
+      justify-content: flex-end; // Căn phải icon trên màn hình lớn
+      align-items: center;
+
+      i {
+         font-size: 18px;
+         margin: 0 10px;
+         color: $footer-text-color; // Màu icon trắng
+         transition: color 0.3s ease;
+
+         &:hover {
+            color: $footer-highlight-color; // Màu icon khi hover
+         }
+      }
+   }
+
+   .cert-img {
+      width: 130px;
+      margin-top: 15px;
+      display: block; // Đảm bảo ảnh nằm trên một dòng riêng
+      margin-left: auto; // Căn giữa ảnh
+      margin-right: auto; // Căn giữa ảnh
+   }
+}
+
+.bottom-footer {
+   background-color: $footer-highlight-color; // Màu xanh lá cây cho thanh dưới cùng
+   padding: 15px 0; // Padding trên dưới
+   display: flex;
+   justify-content: space-around; // Phân bổ không gian
+   align-items: center;
+   flex-wrap: wrap; // Cho phép xuống dòng trên mobile
+   color: $footer-text-color; // Màu chữ trắng trên nền xanh
+   font-size: 14px;
+
+   .copyright-text {
+      p {
+         margin-bottom: 0; // Bỏ margin mặc định của p
+      }
+   }
+
+   .social-icons {
+      // Overrides social-icons from .footer for bottom-footer
+      justify-content: center; // Căn giữa icon trên thanh này
+      i {
+         color: $footer-text-color; // Vẫn là màu trắng
+      }
+   }
+
+   // Responsive cho bottom-footer
+   @media (max-width: 575.98px) {
+      flex-direction: column; // Xếp chồng trên mobile
+      .copyright-text {
+         margin-bottom: 10px;
+      }
+   }
+}
+
+.cot5 {
+   font-size: 14px;
+
+   a {
+      padding: 10px 0px;
+   }
+
+   i {
+      font-size: 25px;
+      padding-bottom: 5px;
+   }
+
+   img {
+      font-size: 50px;
+   }
+}

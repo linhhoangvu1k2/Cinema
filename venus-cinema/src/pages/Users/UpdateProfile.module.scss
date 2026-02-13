@@ -1,0 +1,203 @@
+/* --- Biến màu --- */
+$bg-color: #1a1d22;
+$container-bg: #2c2b29;
+$sidebar-bg: #333;
+$text-color: #e0e0e0;
+$text-light-color: #aaa;
+$primary-color: #8dc63f; // Màu xanh lá cây
+$border-color: #444;
+$error-color: #e74c3c;
+
+/* --- Layout Chung --- */
+.pageWrapper {
+   background-color: $bg-color;
+   padding: 40px 20px;
+   font-family: Arial, sans-serif;
+   color: $text-color;
+}
+
+.mainContent {
+   display: flex;
+   max-width: 1200px;
+   margin: 40px auto;
+   gap: 40px;
+   background-color: $container-bg;
+   padding: 30px;
+   border-radius: 8px;
+}
+
+/* --- Cột Form (Trái) --- */
+.formSection {
+   flex: 2.5; // Chiếm nhiều không gian hơn
+
+   & > h2 {
+      color: $primary-color;
+      border-bottom: 2px solid $primary-color;
+      padding-bottom: 10px;
+      margin-top: 0;
+      text-transform: uppercase;
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+   }
+}
+
+.profileForm {
+   .formGrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr; // 2 cột bằng nhau
+      gap: 20px 30px; // Khoảng cách dòng và cột
+   }
+
+   .formGroup {
+      label {
+         display: block;
+         margin-bottom: 8px;
+         color: $text-light-color;
+      }
+
+      .required {
+         color: $error-color;
+         margin-left: 4px;
+      }
+
+      // Style chung cho input và select
+      input,
+      select {
+         width: 100%;
+         padding: 12px;
+         background-color: $sidebar-bg;
+         border: 1px solid $border-color;
+         border-radius: 4px;
+         color: $text-color;
+         font-size: 1rem;
+         box-sizing: border-box;
+
+         &:focus {
+            outline: none;
+            border-color: $primary-color;
+         }
+
+         // Dành cho input bị vô hiệu hóa (readonly)
+         &:read-only {
+            background-color: #424242;
+            cursor: not-allowed;
+            opacity: 0.7;
+         }
+      }
+
+      select {
+         appearance: none;
+         background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ccc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+         background-repeat: no-repeat;
+         background-position: right 1rem center;
+         background-size: 1em;
+      }
+
+      // Áp dụng cho một group chiếm toàn bộ chiều rộng grid
+      &.fullWidth {
+         grid-column: 1 / -1;
+      }
+   }
+
+   .formFooter {
+      margin-top: 30px;
+      display: flex;
+      justify-content: flex-end; // Đẩy nút Save về bên phải
+      align-items: center;
+   }
+
+   .saveButton {
+      padding: 14px 40px;
+      background-color: $primary-color;
+      border: none;
+      border-radius: 5px;
+      color: $bg-color;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s;
+
+      &:hover {
+         background-color: darken($primary-color, 10%);
+      }
+      &:disabled {
+         background-color: $text-light-color;
+         cursor: not-allowed;
+      }
+   }
+}
+
+/* --- Cột Sidebar (Phải) --- */
+.sidebar {
+   flex: 1;
+
+   // Tái sử dụng style menu từ UserProfile
+   .memberMenu {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+      background-color: $sidebar-bg;
+      border-radius: 5px;
+      overflow: hidden;
+
+      li {
+         border-bottom: 1px solid $border-color;
+         &:last-child {
+            border-bottom: none;
+         }
+
+         a {
+            display: block;
+            padding: 15px 20px;
+            color: $text-color;
+            text-decoration: none;
+            transition: background-color 0.2s, color 0.2s;
+            position: relative;
+            padding-left: 35px;
+
+            &::before {
+               content: '❯';
+               position: absolute;
+               left: 15px;
+               color: $primary-color;
+               transition: color 0.2s;
+            }
+
+            &:hover {
+               background-color: $primary-color;
+               color: $bg-color;
+               &::before {
+                  color: $bg-color;
+               }
+            }
+         }
+
+         .active {
+            background-color: $primary-color;
+            color: $bg-color;
+            font-weight: bold;
+            &::before {
+               color: $bg-color;
+            }
+         }
+      }
+   }
+}
+
+// --- Thông báo ---
+.statusMessage,
+.errorMessage,
+.successMessage {
+   padding: 10px;
+   border-radius: 4px;
+   margin-bottom: 20px;
+   text-align: center;
+}
+.errorMessage {
+   color: $error-color;
+   background-color: rgba($error-color, 0.1);
+}
+.successMessage {
+   color: $primary-color;
+   background-color: rgba($primary-color, 0.1);
+}

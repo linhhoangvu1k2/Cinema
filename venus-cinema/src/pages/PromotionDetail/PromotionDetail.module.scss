@@ -1,0 +1,73 @@
+// --- Variables ---
+$bg-color: #333;
+$container-bg: #444;
+$text-color: #fff;
+$text-secondary-color: #ccc;
+$font-family: Arial, sans-serif;
+
+.pageWrapper {
+   background-color: $bg-color;
+   padding: 40px 20px;
+   font-family: $font-family;
+}
+
+.promotionContainer {
+   max-width: 900px;
+   margin: 0 auto;
+   background-color: $container-bg;
+   padding: 30px;
+   border-radius: 8px;
+
+   h1 {
+      color: $text-color;
+      font-size: 2rem;
+      margin-top: 0;
+      margin-bottom: 15px;
+      line-height: 1.3;
+   }
+
+   .date {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: $text-secondary-color;
+      margin-bottom: 25px;
+
+      svg {
+         fill: $text-secondary-color;
+      }
+   }
+
+   .imageWrapper {
+      margin-bottom: 25px;
+
+      img {
+         max-width: 100%;
+         height: auto;
+         display: block;
+         border-radius: 5px;
+      }
+   }
+
+   .content {
+      color: $text-secondary-color;
+      font-size: 1rem;
+      line-height: 1.6;
+      margin: 0;
+   }
+}
+
+// Dành cho các thông báo loading, error
+.status {
+   min-height: 80vh;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   font-size: 1.5rem;
+   color: $text-color;
+   background-color: $bg-color;
+
+   &.error {
+      color: #ff6b6b;
+   }
+}

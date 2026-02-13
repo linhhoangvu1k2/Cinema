@@ -1,0 +1,125 @@
+// src/pages/Login/Login.module.scss
+
+/* Biến màu sắc để dễ quản lý và thay đổi */
+$primary-color: #007bff;
+$primary-color-hover: #00b354;
+$background-color: #f4f6f8;
+$form-background: #ffffff;
+$text-color: #333;
+$border-color: #ddd;
+$box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+$bg-color: #333;
+$primary-green: #8cc63f;
+
+/* Vùng chứa toàn bộ trang đăng nhập */
+.loginPage {
+   display: flex;
+   justify-content: center; /* Căn giữa theo chiều ngang */
+   align-items: center; /* Căn giữa theo chiều dọc */
+   min-height: 80vh; /* Chiều cao tối thiểu bằng 80% chiều cao màn hình */
+   background-color: $bg-color;
+   padding: 20px;
+}
+
+/* Khung đăng nhập chính */
+.loginContainer {
+   width: 100%;
+   max-width: 500px; /* Giới hạn chiều rộng tối đa của form */
+   background-color: $bg-color;
+   padding: 40px;
+   border-radius: 10px;
+   box-shadow: $box-shadow;
+   text-align: center;
+}
+
+/* Tiêu đề "ĐĂNG NHẬP" */
+.title {
+   margin-bottom: 30px;
+   color: $border-color;
+   font-size: 24px;
+   font-weight: 600;
+}
+
+/* Form */
+.loginForm {
+   display: flex;
+   flex-direction: column; /* Các item bên trong xếp theo chiều dọc */
+   gap: 20px; /* Khoảng cách giữa các item */
+}
+
+/* Nhóm chứa label và input */
+.formGroup {
+   text-align: left; /* Căn lề trái cho label */
+
+   label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #555;
+   }
+}
+
+/* Ô nhập liệu */
+.inputField {
+   width: 100%;
+   padding: 12px 15px;
+   border: 1px solid $border-color;
+   border-radius: 5px;
+   font-size: 16px;
+   transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+   /* Hiệu ứng khi focus vào ô input */
+   &:focus {
+      outline: none;
+      border-color: $primary-color;
+      box-shadow: 0 0 0 3px rgba($primary-color, 0.2);
+   }
+}
+
+/* Nút Đăng nhập */
+.submitButton {
+   padding: 12px 15px;
+   border: none;
+   border-radius: 5px;
+   background-color: $primary-green;
+   color: white;
+   font-size: 16px;
+   font-weight: bold;
+   cursor: pointer;
+   transition: background-color 0.3s ease;
+   margin-top: 10px; /* Thêm khoảng cách phía trên nút */
+   margin-top: 20px;
+
+   /* Hiệu ứng khi di chuột qua */
+   // &:hover {
+
+   // }
+}
+
+/* Vùng chứa các link "Quên mật khẩu" và "Tạo tài khoản" */
+.linksContainer {
+   display: flex;
+   justify-content: space-between; /* Đẩy 2 link ra 2 bên */
+   margin-top: 15px;
+}
+
+.link {
+   color: $primary-color;
+   text-decoration: none;
+   font-size: 14px;
+   transition: text-decoration 0.3s ease;
+
+   &:hover {
+      text-decoration: underline;
+   }
+}
+
+.error {
+   color: #e74c3c;
+   background-color: #fdd;
+   border: 1px solid #e74c3c;
+   border-radius: 5px;
+   padding: 10px;
+   margin-bottom: 20px;
+   text-align: center;
+}

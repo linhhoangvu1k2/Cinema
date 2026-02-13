@@ -1,0 +1,247 @@
+// --- Variables ---
+$bg-color: #2c2b29;
+$text-color: #e0e0e0;
+$primary-color: #8dc63f; // Green
+$primary-dark-color: #76a831;
+$secondary-bg-color: #3a3a3a;
+$border-color: #555;
+$input-bg-color: #555;
+$text-light-color: #bbb;
+$font-family: Arial, sans-serif;
+
+// --- Main Container ---
+.pageContainer {
+   background-color: $bg-color;
+   color: $text-color;
+   font-family: $font-family;
+   max-width: 100%;
+
+   padding: 30px;
+   border-radius: 8px;
+}
+
+// // --- Progress Bar ---
+// .progressBar {
+//    display: flex;
+//    justify-content: space-between;
+//    background-color: darken($bg-color, 5%);
+//    border-radius: 4px;
+//    overflow: hidden;
+//    margin-bottom: 30px;
+
+//    .step {
+//       flex: 1;
+//       padding: 15px;
+//       text-align: center;
+//       color: $text-light-color;
+//       position: relative;
+//       background-color: #333;
+
+//       &.active {
+//          background-color: $primary-color;
+//          color: #fff;
+//          font-weight: bold;
+//       }
+
+//       &.completed {
+//          background-color: darken($primary-color, 20%);
+//          color: #ccc;
+//       }
+//    }
+// }
+
+// --- Timer ---
+.timer {
+   text-align: right;
+   font-size: 1.5rem;
+   margin-bottom: 20px;
+   margin-right: 65px;
+
+   span {
+      color: $primary-color;
+      font-weight: bold;
+   }
+}
+
+// --- Layout ---
+.mainContent {
+   display: flex;
+   gap: 40px;
+}
+
+.leftColumn {
+   flex: 1;
+}
+
+.rightColumn {
+   flex: 2;
+}
+
+// --- Booking Summary (Left) ---
+.bookingSummary {
+   background-color: $secondary-bg-color;
+   padding: 20px;
+   border-radius: 5px;
+   margin-left: 130px;
+
+   p {
+      margin: 0 0 12px 0;
+      line-height: 1.6;
+   }
+
+   strong {
+      color: $text-light-color;
+      display: inline-block;
+      width: 143px;
+   }
+
+   .totalText strong {
+      color: $primary-color;
+   }
+}
+
+// --- Price Table & User Info (Right) ---
+.priceTable {
+   background-color: $secondary-bg-color;
+   padding: 20px;
+   border-radius: 5px;
+   margin-bottom: 30px;
+   margin-right: 65px;
+
+   .tableHeader,
+   .tableRow {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid $border-color;
+
+      span:last-child {
+         text-align: right;
+      }
+   }
+
+   .tableHeader {
+      color: $text-light-color;
+      font-weight: bold;
+   }
+
+   .tableTotal {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 0 0 0;
+      font-size: 1.2rem;
+      color: $primary-color;
+   }
+}
+
+.userInfo {
+   h3 {
+      border-bottom: 1px solid $border-color;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      font-weight: normal;
+      color: #ccc;
+   }
+}
+
+.formGroup {
+   margin-bottom: 20px;
+   margin-right: 65px;
+
+   label {
+      display: block;
+      margin-bottom: 8px;
+      color: $text-light-color;
+   }
+
+   input,
+   textarea {
+      width: 100%;
+      background-color: $input-bg-color;
+      border: 1px solid darken($border-color, 5%);
+      color: #fff;
+      padding: 12px;
+      border-radius: 4px;
+      font-size: 1rem;
+
+      &:focus {
+         outline: none;
+         border-color: $primary-color;
+      }
+   }
+
+   textarea {
+      min-height: 100px;
+      resize: vertical;
+   }
+}
+
+// --- Button ---
+.confirmButton {
+   width: 93%;
+   padding: 18px;
+   background-color: $primary-color;
+   border: none;
+   color: #fff;
+   font-size: 1.2rem;
+   font-weight: bold;
+   border-radius: 5px;
+   cursor: pointer;
+   transition: background-color 0.2s;
+   margin-bottom: 50px;
+
+
+   &:hover {
+      background-color: $primary-dark-color;
+   }
+}
+
+/* --- THANH TIẾN TRÌNH --- */
+.progressBar {
+   display: flex;
+   justify-content: center;
+   margin-bottom: 2.5rem;
+   margin-top: 20px;
+}
+
+.step {
+   display: flex;
+   align-items: center;
+   position: relative;
+   padding: 0 4rem;
+
+   &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: -25px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50px;
+      height: 2px;
+      background-color: #444;
+   }
+}
+
+.stepNumber {
+   width: 30px;
+   height: 30px;
+   border-radius: 50%;
+   background-color: var(--medium-gray);
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   margin-right: 0.5rem;
+   font-weight: 700;
+}
+
+.step.active {
+   color: var(--text-color);
+
+   .stepNumber {
+      background-color: var(--primary-green);
+   }
+   .stepLabel {
+      font-weight: 700;
+   }
+}
